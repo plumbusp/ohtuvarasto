@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Warehouses</title>
+</head>
+<body>
+  <h1>Warehouses</h1>
+
+  {% if error %}
+  <p role="alert"><strong>Error:</strong> {{ error }}</p>
+  {% endif %}
+
+  <h2>Create a warehouse</h2>
+  <form method="post" action="/warehouses">
+    <label>Name <input type="text" name="name"></label>
+    <label>Volume <input type="text" name="volume"></label>
+    <button type="submit">Create</button>
+  </form>
+
+  <h2>All warehouses</h2>
+  {% if not warehouses %}
+  <p>No warehouses yet.</p>
+  {% endif %}
+  <ul>
+    {% for id, entry in warehouses.items() %}
+    <li>
+      <h3>{{ entry.name }}</h3>
+      <p>Balance: {{ entry.varasto.saldo|float }} / Volume: {{ entry.varasto.tilavuus|float }}</p>
+      <form method="post" action="/warehouses/{{ id }}/add">
+        <label>Add <input type="text" name="amount"></label>
+        <button type="submit">Add</button>
+      </form>
+      <form method="post" action="/warehouses/{{ id }}/take">
+        <label>Take <input type="text" name="amount"></label>
+        <button type="submit">Take</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
